@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Estúdio Pet Feliz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: coluna única centrada (máx. 980px), passos no topo, grade de cenários em 1, 2 ou 3 colunas. */
+:root{
+  --bg:#f3f5fa; --surface:#ffffff; --ink:#14213d; --muted:#56617c;
+  --accent:#d9480f; --accent-ink:#ffffff; --line:#d6dce9; --ok:#2b8a3e;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1626; --surface:#18223a; --ink:#eef1f8; --muted:#a6b0c7;
+    --accent:#ff8a4c; --accent-ink:#1a1006; --line:#2b3856; --ok:#6fcf86;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1626; --surface:#18223a; --ink:#eef1f8; --muted:#a6b0c7;
+  --accent:#ff8a4c; --accent-ink:#1a1006; --line:#2b3856; --ok:#6fcf86;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 56px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.08;font-weight:800}
+h2{font-size:22px;font-weight:800}
+h3{font-size:17px;font-weight:800;line-height:1.2}
+p{margin:0}
+.lead{color:var(--muted);max-width:60ch;margin-top:10px}
+header{padding:8px 0 20px}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.steps .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-family:var(--display);font-weight:800;display:grid;place-items:center}
+.steps b{display:block;margin-bottom:2px}
+.steps span.t{color:var(--muted);font-size:15px}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:20px}
+.panel h2{margin-bottom:4px}
+.panel .hint{color:var(--muted);font-size:15px;margin-bottom:14px}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.field.full{grid-column:1/-1}
+.age{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+select,textarea,input[type="text"],input[type="number"]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 14px}
+.tab{font:inherit;font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;cursor:pointer;min-height:40px}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.tile{height:104px;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;color:#fff;
+  background:linear-gradient(135deg,hsl(var(--h) 62% 46%),hsl(var(--h) 62% 28%));position:relative}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .num{font-family:var(--display);font-weight:800;font-size:38px;line-height:1}
+.tile .cat{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.92}
+.body{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body p{color:var(--muted);font-size:15px}
+.actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;font-size:15px;border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.done{background:var(--ok);border-color:var(--ok);color:#fff}
+details{border-top:1px solid var(--line)}
+details summary{cursor:pointer;font-weight:700;font-size:14px;padding:10px 14px;color:var(--muted)}
+details pre{margin:0;padding:0 14px 14px;white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+
+.fix{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:12px}
+.fix .card .body{gap:8px}
+footer{margin-top:36px;color:var(--muted);font-size:14px;max-width:70ch}
+.sr{position:absolute;left:-9999px}
+input[type="text"],input[type="number"]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.tabs[hidden]{display:none}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:22px}
+.mode{font:inherit;font-family:var(--display);font-weight:800;font-size:18px;text-align:left;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:64px}
+.mode span{font-family:var(--body);font-weight:500;font-size:13px;color:var(--muted)}
+.mode[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.note{color:var(--muted);font-size:15px;max-width:72ch;margin:16px 0 0}
+.note:empty{display:none}
+#grid{margin-top:14px}
+.shot{aspect-ratio:1/1;position:relative;background:var(--bg);display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot .empty{width:calc(100% - 28px);height:calc(100% - 28px);border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;text-align:center;padding:16px;color:var(--muted);font-size:14px}
+.badge{position:absolute;top:10px;left:10px;background:rgba(15,22,38,.8);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px}
+.badge.num{left:auto;right:10px;font-family:var(--display)}
+.msg{font-size:13px;color:var(--muted)}
+.msg:empty{display:none}
+input.sr:focus-visible + label.btn{outline:3px solid var(--accent);outline-offset:2px}
+.btn[hidden]{display:none}
+label.btn{display:inline-flex;align-items:center;margin:0}
+@media (prefers-reduced-motion:no-preference){.btn{transition:background .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Estúdio Pet Feliz</h1>
+  <p class="lead">Escolha um cenário, copie o prompt e cole no ChatGPT ou no Gemini com a foto do seu pet. Os prompts já travam a aparência do animal para manter a cara e as marcações.</p>
+</header>
+
+<ol class="steps">
+  <li><span class="n">1</span><div><b>Abra um chat novo</b><span class="t">No ChatGPT ou no Gemini, anexe uma foto do pet de frente, com o rosto nítido e boa luz.</span></div></li>
+  <li><span class="n">2</span><div><b>Descreva o seu pet</b><span class="t">Preencha o quadro abaixo. Quanto mais exatas as marcações, mais fiel sai a imagem.</span></div></li>
+  <li><span class="n">3</span><div><b>Copie e cole</b><span class="t">Toque em Copiar prompt, volte ao chat, cole e envie. Gere um cenário por vez.</span></div></li>
+</ol>
+
+<section class="panel" aria-labelledby="cfg-t">
+  <h2 id="cfg-t">Seu pet</h2>
+  <p class="hint">Esses dados entram automaticamente em todos os prompts.</p>
+  <div class="fields">
+    <div class="field">
+      <label for="esp">Tipo de animal</label>
+      <select id="esp"><option value="cachorro">Cachorro</option><option value="gato">Gato</option><option value="animal de estimação">Outro</option></select>
+    </div>
+    <div class="field">
+      <label for="gen">Seu pet é</label>
+      <select id="gen"><option value="M">Macho</option><option value="F">Fêmea</option></select>
+    </div>
+    <div class="field">
+      <label for="nome">Nome do pet (opcional)</label>
+      <input id="nome" type="text" maxlength="24" placeholder="Ex.: Zoe">
+    </div>
+    <div class="field">
+      <label for="idade">Idade do pet (opcional)</label>
+      <div class="age">
+        <input id="idade" type="number" inputmode="numeric" min="0" max="40" placeholder="Ex.: 2">
+        <select id="unid" aria-label="Unidade da idade"><option value="anos">anos</option><option value="meses">meses</option></select>
+      </div>
+    </div>
+    <div class="field full">
+      <label for="marcas">Marcações que precisam aparecer (opcional)</label>
+      <textarea id="marcas" placeholder="Ex.: mancha branca no peito, orelha esquerda caída, focinho preto, uma pata marrom"></textarea>
+    </div>
+  </div>
+</section>
+
+<div class="modes" role="group" aria-label="Coleção de cenários">
+  <button class="mode" id="m-natal" type="button" aria-pressed="true">Natal<span>20 cenários</span></button>
+  <button class="mode" id="m-prem" type="button" aria-pressed="false">Natal Premium<span>7 cenários com placa do nome</span></button>
+  <button class="mode" id="m-aniv" type="button" aria-pressed="false">Aniversário<span>11 festas com nome e idade</span></button>
+  <button class="mode" id="m-out" type="button" aria-pressed="false">Outros cenários<span>16 cenários</span></button>
+</div>
+<div class="tabs" id="tabs" role="group" aria-label="Categorias" hidden></div>
+<p class="note" id="note"></p>
+<section class="grid" id="grid" aria-live="polite"></section>
+
+<section class="panel" aria-labelledby="fix-t">
+  <h2 id="fix-t">Saiu diferente do seu pet?</h2>
+  <p class="hint">Cole um destes ajustes no mesmo chat, logo depois da imagem gerada.</p>
+  <div class="fix" id="fix"></div>
+</section>
+
+<footer>
+  <p>Dica: se o ChatGPT ou o Gemini avisar que atingiu o limite de imagens, tente mais tarde ou use o outro. Uma foto de rosto, de frente e com luz natural dá o melhor resultado.</p>
+</footer>
+</div>
+
+<script>
+/* ===== DADOS =====
+   Para mostrar exemplos reais, preencha "img" com um data URI ou um nome de arquivo hospedado junto da página.
+   Sintaxe {macho|fêmea} troca a palavra conforme o gênero escolhido. */
+var CATS = {
+  realeza:{n:'Realeza',h:272},
+  profissoes:{n:'Profissões',h:208},
+  aventura:{n:'Aventura',h:158},
+  diaadia:{n:'Dia a dia',h:28},
+  datas:{n:'Datas especiais',h:350}
+};
+var SCENES = [
+ {cat:'realeza',t:'{Rei|Rainha} no trono',s:'Trono dourado, coroa e capa de veludo.',img:'e1',
+  d:'O animal sentado de forma majestosa em um trono dourado com almofada de veludo vermelho, usando uma pequena coroa dourada e uma capa de veludo com detalhes brancos. Salão de palácio com colunas de mármore e cortinas pesadas. Luz suave vinda de uma janela alta, composição centralizada, olhando para a câmera.'},
+ {cat:'realeza',t:'Retrato a óleo da nobreza',s:'Pintura clássica com gola de renda.',img:'e2',
+  d:'Retrato clássico em pintura a óleo do século XVIII. O animal posando com uma gola de renda e um casaco bordado de {nobre cavalheiro|nobre dama}, fundo escuro com textura de tela, pinceladas visíveis e iluminação dramática e suave. O rosto do animal deve continuar idêntico ao da foto, apenas no estilo de pintura.'},
+ {cat:'realeza',t:'{Príncipe|Princesa} no jardim do palácio',s:'Jardim de rosas com fonte de pedra.',img:'e3',
+  d:'O animal em um jardim de palácio com rosas, caminhos de pedra e uma fonte ao fundo, usando um pequeno manto azul-real com bordas douradas e um discreto diadema. Luz dourada do fim da tarde, fundo levemente desfocado, corpo de lado com o rosto virado para a câmera.'},
+ {cat:'profissoes',t:'{Doutor|Doutora} do plantão',s:'Jaleco branco e estetoscópio.',img:'e4',
+  d:'O animal vestindo um jaleco branco ajustado ao corpo, com estetoscópio no pescoço, sentado sobre a mesa de um consultório moderno e limpo. Um quadro de anatomia ao fundo, sem texto legível. Luz branca suave, expressão atenta.'},
+ {cat:'profissoes',t:'{Chef|Chef} de cozinha',s:'Chapéu e avental na cozinha profissional.',img:'d1',
+  d:'O animal com um chapéu de chef branco e um avental, em uma cozinha profissional de aço inox, atrás de uma bancada com legumes frescos e panelas. Um pouco de vapor ao fundo e luz quente. Sem textos nem rótulos legíveis.'},
+ {cat:'profissoes',t:'Comandante de voo',s:'Quepe e uniforme na cabine do avião.',img:'e8',
+  d:'O animal usando quepe e uniforme de piloto com ombreiras, sentado na cabine de comando de um avião. Céu azul e nuvens vistos pela janela, painéis desfocados e sem textos legíveis. Luz natural do céu, composição de retrato.'},
+ {cat:'profissoes',t:'{Astronauta|Astronauta}',s:'Traje espacial com a Terra ao fundo.',img:'e7',
+  d:'O animal com um traje espacial branco, capacete de vidro aberto e rosto totalmente visível, flutuando em frente a uma janela da estação espacial com a Terra ao fundo. Luz azulada, detalhes realistas do traje, sem bandeiras nem textos.'},
+ {cat:'profissoes',t:'{Detetive|Detetive} na névoa',s:'Casaco, chapéu e lupa numa rua antiga.',img:'e6',
+  d:'O animal com um casaco bege e um chapéu clássico, segurando uma lupa de mão, em uma rua antiga de paralelepípedos à noite, com névoa e um poste de luz amarela. Atmosfera de mistério, foco no rosto do animal, fundo desfocado.'},
+ {cat:'aventura',t:'Passeio em Paris',s:'Boina e cachecol com a Torre Eiffel ao fundo.',img:'e5',
+  d:'O animal passeando em uma rua de Paris com boina e cachecol, com a Torre Eiffel desfocada ao fundo e uma mesa de café parisiense ao lado. Luz dourada do fim da tarde, estilo de foto de viagem.'},
+ {cat:'aventura',t:'{Surfista|Surfista} ao pôr do sol',s:'Prancha no mar, gotas de água no pelo.',img:'e15',
+  d:'O animal sentado em uma prancha de surfe em mar calmo ao pôr do sol, com gotas de água no pelo e óculos de sol pequenos. Céu laranja e rosa, reflexos na água, sem outras pessoas na imagem.'},
+ {cat:'aventura',t:'{Explorador|Exploradora} da floresta',s:'Chapéu de safári e mochila numa trilha.',img:'e14',
+  d:'O animal com um chapéu de explorador e uma pequena mochila, em uma trilha de floresta tropical com raios de sol entre as árvores e folhagens verdes. Sensação de aventura, fundo levemente desfocado.'},
+ {cat:'aventura',t:'{Astro|Estrela} do rock',s:'Jaqueta de couro e palco com luzes.',img:'e13',
+  d:'O animal com óculos escuros e jaqueta de couro preta em um palco com luzes coloridas e fumaça leve, com um microfone em pedestal à frente. Sem pessoas na imagem, apenas luzes e equipamentos desfocados ao fundo.'},
+ {cat:'diaadia',t:'{Barista|Barista} da cafeteria',s:'Avental atrás do balcão de café.',img:'e12',
+  d:'O animal com um avental, atrás do balcão de uma cafeteria aconchegante, com xícaras, uma máquina de espresso e prateleiras de madeira ao fundo. Luz quente e acolhedora, foco no rosto do animal.'},
+ {cat:'diaadia',t:'{Diretor|Diretora} executivo',s:'Blazer no escritório com vista da cidade.',img:'e11',
+  d:'O animal com um blazer bem cortado e uma gravata, sentado em uma poltrona de couro em um escritório com janela panorâmica de cidade e uma mesa de madeira escura. Luz natural, postura confiante, fundo limpo.'},
+ {cat:'datas',t:'{Padrinho|Madrinha} de casamento',s:'Gravata-borboleta num jardim florido.',img:'e10',
+  d:'O animal com {uma gravata-borboleta preta|um laço de flores brancas no pescoço}, em um jardim de casamento com um arco de flores brancas e cadeiras decoradas ao fundo, sem pessoas. Luz suave de tarde e composição elegante.'},
+ {cat:'datas',t:'Campo de girassóis',s:'Ensaio ao entardecer entre girassóis.',img:'e9',
+  d:'O animal sentado em um campo de girassóis ao entardecer, com uma pequena coroa de flores amarelas. Luz dourada de contra-luz, fundo muito desfocado e céu quente, estilo de ensaio fotográfico.'}
+];
+var FIXES = [
+ {t:'A marcação saiu errada',s:'Corrige manchas e cores.',
+  p:'Refaça a mesma cena, mas corrija o animal: ele precisa ter {M}. Compare com a foto original e copie as marcações nas mesmas posições. Não mude mais nada.'},
+ {t:'Parece outro animal',s:'Força a cópia fiel do rosto.',
+  p:'O animal ficou diferente do da foto. Refaça a mesma cena copiando fielmente da foto anexada o rosto, o focinho, os olhos, as orelhas e a pelagem. Só a roupa e o cenário podem mudar.'},
+ {t:'Ficou artificial',s:'Proporções e luz mais naturais.',
+  p:'Refaça a mesma cena com aparência mais natural: proporções reais de {E}, roupa bem ajustada ao corpo, patas e cabeça sem deformações e luz realista.'},
+ {t:'Apareceu texto na imagem',s:'Remove letras e símbolos.',
+  p:'Refaça a mesma imagem sem nenhum texto, letra, número, logotipo ou símbolo em qualquer lugar da cena.'}
+];
+
+/* ===== NATAL =====
+   img = chave da imagem embutida (NATAL_IMG). Sem img, o cartão mostra o espaço de upload.
+   n = quantidade de animais; santa = aparece Papai Noel; txt = texto na imagem; nome = tigela com o nome do pet. */
+var NATAL_IMG={a1:"img/a16ca5a954.webp",a2:"img/6edcdf0462.webp",a3:"img/15c171f1c9.webp",a4:"img/4fd8c05f08.webp",a5:"img/f880df4630.webp",a6:"img/9cf1d38b87.webp",a7:"img/d6c8a2ea90.webp",a8:"img/8063abe271.webp",a9:"img/d4506c0820.webp",a10:"img/d38ea3a6a6.webp",a11:"img/9a8d51214e.webp",a12:"img/5851311bab.webp",a13:"img/920cb8b1fc.webp",a14:"img/ce0d35e262.webp",a15:"img/dbd0b32b89.webp",a16:"img/dc70d51620.webp",a17:"img/a57bec1a07.webp",a18:"img/01cb24f20a.webp",b1:"img/20d0d1ad0e.webp",b2:"img/088abd96cd.webp",b3:"img/d422f1185f.webp",b4:"img/a9741c9470.webp",b5:"img/3fa22c48e6.webp",b6:"img/5da7c64b13.webp",b7:"img/9ca76ca09b.webp",c1:"img/f208e64460.webp",c2:"img/7230600351.webp",d1:"img/74eb54079c.webp",e1:"img/4080f0dabd.webp",e2:"img/bef447d25c.webp",e3:"img/eb6e84b683.webp",e4:"img/b1bdd1c155.webp",e5:"img/a6faf12deb.webp",e6:"img/6963e7050e.webp",e7:"img/d1cac859ab.webp",e8:"img/934c62093d.webp",e9:"img/8ad5ee4f7e.webp",e10:"img/a1bcad7746.webp",e11:"img/8c743c4fb7.webp",e12:"img/068fccb668.webp",e13:"img/c420fcc56e.webp",e14:"img/41c43e203a.webp",e15:"img/ee47e46f7b.webp",f1:"img/f5ab165088.webp",f2:"img/d87bf87633.webp",f3:"img/87338ab51f.webp",f4:"img/b1c79b67a1.webp",f5:"img/788082310c.webp",f6:"img/888ce337bf.webp",f7:"img/fd779d9bcb.webp",f8:"img/8e6ac8013d.webp",f9:"img/b72231eee4.webp",f10:"img/890c5550f7.webp",f11:"img/f2e9abe7e0.webp"};
+
+var NATAL = [
+ {id:'n01',img:'a1',n:1,t:'Sala da lareira',s:'Gorro de Papai Noel e suéter vermelho de tricô.',
+  d:'O animal sentado sobre um tapete persa vermelho e azul, olhando para a câmera com expressão feliz. Veste um gorro de Papai Noel e um suéter vermelho de tricô com estampa natalina. Sala aconchegante com lareira de pedra acesa, árvore de Natal alta com luzes quentes e enfeites vermelhos e dourados, meias penduradas e presentes embrulhados. Luz quente e acolhedora.'},
+ {id:'n02',img:'a7',n:1,nome:1,t:'Presentes e tigela com nome',s:'Laço vermelho, tapete branco e tigela de petiscos.',
+  d:'O animal sentado sobre um tapete branco macio, com um pequeno laço vermelho na cabeça, olhando para a câmera. Atrás dele, uma árvore de Natal grande com luzes quentes, uma lareira acesa e uma pilha de presentes com laços. Ao lado, {TIGELA}. Luz âmbar e fundo levemente desfocado.'},
+ {id:'n03',img:'a8',n:1,nome:1,t:'Poltrona branca e bandana',s:'Bandana xadrez vermelha, poltrona de bouclê.',
+  d:'O animal sentado em uma poltrona branca de bouclê, com uma bandana xadrez vermelha no pescoço. Ao fundo, uma árvore de Natal com estrela dourada, duas coroas de Natal na parede e muitos presentes embrulhados sobre um tapete vermelho. No chão, {TIGELA}. Luz quente e composição de retrato.'},
+ {id:'n04',img:'a12',n:1,t:'Tapete felpudo e presentes',s:'Laço vermelho, presentes com fitas douradas.',
+  d:'O animal sentado de frente sobre um tapete branco felpudo, com um pequeno laço vermelho na cabeça e a língua levemente para fora, em expressão alegre. À direita, uma árvore de Natal com enfeites verdes, vermelhos e dourados e presentes com fitas douradas. Ao fundo, uma lareira de tijolos acesa com meias penduradas.'},
+ {id:'n05',img:'a10',n:1,t:'Tapete de azevinho, deitado',s:'Suéter vermelho e brinquedos espalhados.',
+  d:'O animal deitado sobre um tapete verde e vermelho com estampa de azevinho, usando um suéter vermelho de tricô com estampa natalina. Espalhados ao redor, brinquedos para pets e presentes. Ao fundo, uma lareira acesa, uma árvore de Natal com luzes e uma janela com neve caindo.'},
+ {id:'n06',img:'a11',n:1,t:'Tapete de azevinho, sentado',s:'Mesma sala, pose sentada e suéter.',
+  d:'O animal sentado, olhando para a câmera, sobre um tapete verde e vermelho com estampa de azevinho, com um suéter vermelho de tricô com estampa natalina. Brinquedos para pets e presentes ao redor. Ao fundo, uma lareira acesa, uma árvore de Natal com luzes e uma janela com neve caindo.'},
+ {id:'n07',img:'a14',n:1,txt:'Feliz Natal',t:'Retrato com letreiro dourado',s:'Laço vermelho, lareira e texto em cursivo dourado.',
+  d:'O animal sentado de frente, com um pequeno laço vermelho na cabeça, entre presentes embrulhados e uma árvore de Natal ricamente decorada. Ao fundo, uma lareira de tijolos acesa com guirlanda e uma poltrona bordô com manta xadrez. Acima do animal, o texto em letras cursivas douradas e brilhantes.'},
+ {id:'n08',img:'a3',n:2,txt:'FELIZ NATAL',t:'Dupla de renas',s:'Chifres de rena, tapete branco e letreiro dourado.',
+  d:'Os dois animais lado a lado sobre um tapete branco felpudo, cada um com um par de chifres de rena de pelúcia na cabeça. Ao redor, presentes pequenos. Ao fundo, uma árvore de Natal iluminada e uma lareira de tijolos com meias penduradas. Acima deles, o texto em letras douradas 3D e brilhantes.'},
+ {id:'n09',img:'a9',n:1,t:'Varanda nevada',s:'Guirlandas com luzes, laços vermelhos e neve.',
+  d:'O animal em pé na varanda de uma casa, olhando para a câmera. A grade está decorada com guirlandas verdes, luzes quentes e grandes laços vermelhos; há uma lanterna acesa e um tapete de Natal no chão. Neve cobrindo a varanda e, ao fundo desfocado, uma vizinhança coberta de neve no entardecer azulado.'},
+ {id:'n10',img:'a18',n:1,t:'Cabana de madeira',s:'Cachecol xadrez, janela com neve e poltrona bordô.',
+  d:'O animal sentado sobre um tapete oriental, com um cachecol xadrez azul e vermelho no pescoço, em uma cabana de madeira. Árvore de Natal com estrela dourada ao lado de uma janela com neve, lareira de tijolos acesa, poltrona bordô com manta xadrez, mesa antiga com enfeites e presentes no chão.'},
+ {id:'n11',img:'a13',n:1,t:'Sala rústica',s:'Poltrona de veludo, árvore e lanterna.',
+  d:'O animal sentado sobre um tapete persa em uma sala rústica de paredes de madeira escura, com uma poltrona de veludo bordô coberta por manta xadrez, árvore de Natal decorada, uma pequena árvore de ramos ao lado, lanterna acesa e presentes embrulhados em papel kraft com laços vermelhos e verdes. Luz quente e aconchegante.'},
+ {id:'n12',img:'a15',n:2,t:'Dupla na sala rústica',s:'Dois animais juntos, mesma sala de madeira.',
+  d:'Os dois animais sentados lado a lado sobre um tapete persa, olhando para a câmera, em uma sala rústica de paredes de madeira escura com poltrona de veludo bordô e manta xadrez, árvore de Natal decorada, lanterna acesa e presentes embrulhados em papel kraft. Luz quente e aconchegante.'},
+ {id:'n13',img:'a16',n:2,t:'Dupla de gorros',s:'Gorros de Natal, tapete de palha e presentes.',
+  d:'Os dois animais sentados lado a lado sobre um tapete redondo de palha trançada, cada um com um gorro de Natal diferente (um de Papai Noel e outro de tricô com pompom). Ao redor, presentes coloridos e brinquedos de pet. Ao fundo, uma árvore de Natal iluminada, guirlanda e lareira com meias penduradas. Sala clara com piso claro.'},
+ {id:'n14',img:'a17',n:2,t:'Dupla no tapete branco',s:'Gorros de Papai Noel e árvore iluminada.',
+  d:'Os dois animais deitados lado a lado sobre um tapete branco felpudo, cada um com um gorro de Papai Noel. Ao fundo, uma árvore de Natal grande e iluminada, lareira de tijolos acesa com meias brancas penduradas e pilhas de presentes. Luz âmbar e fundo levemente desfocado.'},
+ {id:'n15',img:'a2',n:6,t:'Turma na neve',s:'Vários pets com gorros e bandanas numa praça nevada.',
+  d:'Todos os animais enviados lado a lado sobre a neve de uma pracinha, cada um com um gorro de Papai Noel e uma bandana xadrez vermelha e verde, olhando para a câmera. Ao fundo, árvores de Natal nevadas com luzes, postes de luz antigos com laços, cerca de madeira com guirlandas e presentes. Luz azulada de entardecer com luzes quentes ao fundo.'},
+ {id:'n16',img:'a4',n:1,santa:1,t:'Visita ao Papai Noel',s:'O pet em pé ao lado da poltrona do Papai Noel.',
+  d:'O animal em pé, olhando para a câmera, ao lado de um Papai Noel tradicional sentado em uma poltrona de veludo bordô, que apoia a mão com luva branca nas costas do animal. Sala com lareira de tijolos acesa, meias penduradas, árvore de Natal decorada, presentes e um tapete verde e vermelho com estampa natalina.'},
+ {id:'n17',img:'a6',n:1,santa:1,t:'No colo do Papai Noel',s:'O pet no colo, poltrona bordô e lareira.',
+  d:'Um Papai Noel tradicional sentado em uma poltrona de veludo bordô, segurando o animal no colo com cuidado, enquanto o animal olha para a câmera. Sala com lareira de tijolos acesa, meias penduradas, árvore de Natal decorada, presentes e um tapete verde e vermelho com estampa natalina.'},
+ {id:'n18',img:'a5',n:1,nome:1,txt:'FELIZ ANO NOVO!',t:'Feliz Ano Novo',s:'Balões prata, cortina de franjas e confete.',
+  d:'O animal em pé sobre um tapete prateado felpudo, olhando para a câmera, em um cenário de festa de Ano Novo com arco de balões prateados e brancos, balões em formato de estrela, cortina de franjas prateadas, luzes pequenas e confete espalhado. Ao lado, {TIGELA}. Acima, o texto em letras metálicas prateadas.'},
+ {id:'n19',img:'c1',n:1,txt:'FELIZ ANO NOVO 2027',t:'Feliz Ano Novo 2027',s:'Balões pretos, dourados e prata, relógio na meia-noite.',
+  d:'O animal sentado de frente, com um pequeno chapéu de festa dourado e prata com pompom, em um cenário de virada de ano preto, dourado e prata. À esquerda, um arco de balões pretos, dourados e prata com estrelas douradas e prateadas; ao fundo, um arco prateado com lua e estrelas luminosas, serpentinas penduradas e luzes pequenas. À direita, um relógio antigo marcando quase meia-noite, cornetas douradas e prateadas, um balde de gelo prateado e uma lanterna acesa. Chão escuro coberto de confete dourado e prateado e fitas. Acima do animal, o texto em letras 3D metálicas: FELIZ ANO NOVO em prata e dourado e 2027 em prata e dourado.'},
+ {id:'n20',img:'c2',n:1,placa:1,t:'Placa prateada com o nome',s:'Azul-marinho e prata, arco de balões e estrelas.',
+  d:'O animal sentado de frente em um cenário azul-marinho e prata, sobre um piso cinza brilhante. Ao fundo, um arco prateado com lua e estrelas luminosas pendentes, com o nome {NOME} em letras prateadas grandes em relevo e uma pata prateada de cada lado. À esquerda, um arco de balões azul-marinho, prata e brancos com estrelas prateadas grandes e uma poltrona redonda de veludo azul. À direita, lanternas com velas acesas sobre um pedestal prateado, estrelas prateadas e esferas espelhadas.'}
+];
+
+/* ===== NATAL PREMIUM =====
+   placa = o nome do pet aparece na placa (campo "Nome do pet" obrigatório). crowd = pessoas distantes e desfocadas ao fundo. fmt = formato da imagem. */
+var PREMIUM = [
+ {id:'p01',img:'b1',n:1,placa:1,t:'Cabana com placa dourada',s:'Varanda nevada, trenó, lanternas e o nome em relevo dourado.',
+  d:'O animal sentado de frente, sorridente, sobre um tapete xadrez vermelho e verde na varanda de uma cabana de toras de madeira coberta de neve, com neve caindo. Sobre a porta, uma placa de madeira escura com o nome {NOME} em letras douradas em relevo e uma pata dourada em cada lado, emoldurada por uma guirlanda de pinheiro com luzes quentes, pinhas e um grande laço xadrez vermelho. Ao lado, um trenó antigo com manta xadrez, lenha empilhada, lanternas acesas e pequenas árvores de Natal em vasos de juta.'},
+ {id:'p02',img:'b3',n:1,placa:1,t:'Quebra-nozes na varanda',s:'Dois quebra-nozes gigantes ladeando a porta da cabana.',
+  d:'O animal sentado de frente sobre um tapete oriental na varanda de uma cabana de madeira nevada, com um cachecol vermelho de tricô. Dois quebra-nozes grandes, um soldado e um rei, ladeiam a porta. Sobre a porta, uma placa de madeira escura com o nome {NOME} em letras douradas em relevo e uma pata dourada de cada lado, sob uma guirlanda com luzes, pinhas e laços vermelhos. Cadeira de balanço com manta xadrez, bicos-de-papagaio vermelhos, lanternas, um tambor de brinquedo e presentes.'},
+ {id:'p03',img:'b4',n:1,placa:1,t:'Gnomos de Natal',s:'Dois gnomos de gorro vermelho e verde, cachecol de tricô.',
+  d:'O animal sentado de frente com um cachecol vermelho de tricô, na varanda de uma cabana de madeira nevada, entre dois gnomos grandes de Natal de barba branca, um de gorro vermelho e outro de gorro verde. Sobre a porta, uma placa de madeira escura com o nome {NOME} em letras douradas em relevo e uma pata dourada de cada lado, sob uma guirlanda com luzes, pinhas e laços vermelhos. Cadeira de balanço com manta xadrez, bicos-de-papagaio vermelhos, lanternas, um tambor de brinquedo e presentes.'},
+ {id:'p04',img:'b5',n:1,placa:1,santa:1,t:'Papai Noel na varanda',s:'Papai Noel na cadeira de balanço, gnomo e placa com o nome.',
+  d:'Um Papai Noel tradicional sentado em uma cadeira de balanço de vime na varanda de uma cabana de madeira nevada, e o animal sentado ao lado dele, de frente, com um cachecol vermelho de tricô. Um gnomo grande de gorro verde e barba branca ao fundo. Sobre a porta, uma placa de madeira escura com o nome {NOME} em letras douradas em relevo e uma pata dourada de cada lado, sob uma guirlanda com luzes, pinhas e laços vermelhos. Bicos-de-papagaio vermelhos, lanternas, um tambor de brinquedo e presentes.'},
+ {id:'p05',img:'b2',n:1,placa:1,santa:1,t:'Lareira com Papai Noel',s:'Papai Noel na poltrona, lareira acesa e meias penduradas.',
+  d:'Um Papai Noel tradicional sentado em uma poltrona de couro em uma sala de cabana de madeira, e o animal sentado ao lado dele, de frente, com um cachecol xadrez vermelho. Lareira de pedra acesa com meias penduradas, árvore de Natal alta e iluminada com estrela dourada, muitos presentes, pequenos gnomos e lanternas. Sobre a lareira, uma placa de madeira escura com o nome {NOME} em letras douradas em relevo e uma pata dourada de cada lado, sob uma guirlanda com luzes e laços vermelhos.'},
+ {id:'p06',img:'b6',n:1,placa:1,t:'Oficina de brinquedos',s:'Prateleiras de ursinhos e trenzinhos, placa vermelha com o nome.',
+  d:'O animal sentado de frente sobre um tapete redondo verde e vermelho em uma oficina de brinquedos de Natal toda de madeira. Acima, uma placa vermelha com o nome {NOME} em letras vermelhas brilhantes com contorno dourado e uma pata dourada de cada lado, sob um grande arco de guirlanda com luzes, bolas douradas e um laço vermelho. Prateleiras com ursinhos de pelúcia, trenzinhos e quebra-nozes, árvore de Natal iluminada com estrela dourada e presentes.'},
+ {id:'p07',img:'b7',n:1,placa:1,crowd:1,fmt:'Formato vertical 4:5',t:'Mercado de Natal',s:'Arco de luzes sobre a rua de pedra, barraquinhas ao fundo.',
+  d:'O animal sentado de frente em uma rua de paralelepípedos com neve, em um mercado de Natal europeu ao entardecer. Acima, um arco de guirlanda com luzes, bolas vermelhas e douradas e um laço vermelho, com o nome {NOME} em letras 3D vermelhas brilhantes com contorno dourado e uma pata dourada de cada lado. Barraquinhas de madeira com luzes, árvores de Natal iluminadas e presentes nos dois lados.'}
+];
+
+/* ===== LÓGICA ===== */
+var $ = function(id){return document.getElementById(id);};
+/* ===== ANIVERSÁRIO =====
+   aniv = cenário de festa. say = textos permitidos ({NOME},{IDADE},{NUM},{NOME_UP},{IDADE_UP}). needNome/needIdade = obrigatórios para copiar. */
+var ANIV = [
+ {id:'a01',img:'f1',n:1,aniv:1,needNome:1,needIdade:1,cena:'em uma festa de aniversário',t:'Casa da árvore',s:'Balões verde e cobre, casinha na árvore e placa de madeira.',
+  say:'a frase "{NOME_UP} {IDADE_UP} DE AVENTURAS" na placa de madeira',
+  d:'O animal sentado de frente sobre um tapete redondo de juta, com {um pequeno laço de folhas no pescoço|uma pequena coroa de flores na cabeça}, em uma festa de aniversário. Ao fundo, um painel azul-petróleo com uma casinha de madeira em uma árvore, e um grande arco orgânico de balões verde-musgo, mostarda, marrom e cobre com estrelas douradas e pequenos cogumelos. Um carrinho amarelo de doces com cupcakes, um bolo, copos e potinhos, uma mesa de madeira com doces, vaso de flores secas do campo. Na frente, uma placa de madeira em um cavalete com a frase {NOME_UP} {IDADE_UP} DE AVENTURAS.'},
+ {id:'a02',img:'f2',n:1,aniv:1,needNome:1,needIdade:1,cena:'em uma festa de aniversário',t:'Fundo do mar encantado',s:'Concha com cavalo-marinho, balões lilás e verde-água.',
+  say:'a frase "{NOME_UP} {IDADE_UP} DE MARAVILHAS" na placa de madeira',
+  d:'O animal sentado de frente sobre um tapete redondo de juta, com {uma gravata-borboleta prateada|um vestidinho prateado de lantejoulas}, em uma festa de aniversário com tema fundo do mar. Ao fundo, um painel azul-petróleo com uma grande concha com um cavalo-marinho, e um arco orgânico de balões lilás, verde-água, coral e prateados com estrelas douradas. Um carrinho amarelo de doces com cupcakes e potinhos, um bolo com uma cauda de sereia, vaso de flores laranja. Na frente, uma placa de madeira em um cavalete com a frase {NOME_UP} {IDADE_UP} DE MARAVILHAS.'},
+ {id:'a03',img:'f10',n:1,aniv:1,needNome:1,needIdade:1,cena:'em uma festa de aniversário',t:'Futebol',s:'Balões de bola, piscina de bolinhas e número luminoso.',
+  say:'o nome "{NOME}" na frente do balcão e o número "{NUM}" luminoso no painel',
+  d:'O animal sentado de lado, olhando para a câmera, com uma bandana colorida, em uma festa de aniversário com tema futebol, em um salão claro. Arco orgânico de balões verde-água, azul-claro, brancos e balões com estampa de bola de futebol preta e branca. Painéis em arco azul-claro e pêssego, com o número luminoso {NUM} e uma bola de futebol grande. Um balcão branco ripado com o nome {NOME} em letras cursivas azul-marinho, bolo de camadas com tema de futebol, doces, troféus dourados e uma piscina de bolinhas azul e branca ao lado.'},
+ {id:'a04',img:'f11',n:1,aniv:1,needNome:1,needIdade:1,cena:'em uma festa de aniversário',t:'Acampamento',s:'Painéis de montanha e pinheiros, fogueira de brinquedo.',
+  say:'o nome "{NOME}" na frente do balcão e o número "{NUM}" no painel terracota',
+  d:'O animal sentado de frente, com uma bandana colorida e um chapeuzinho de festa, em uma festa de aniversário com tema acampamento, em um alpendre de madeira com piso branco. Grande arco orgânico de balões verde-sálvia, laranja queimado, azul-petróleo e dourado. Painéis em arco: um terracota com o número {NUM} em luz quente, um verde com montanhas desenhadas e um azul com pinheiros e estrelas. Um balcão branco ripado com o nome {NOME} em letras cursivas marrons, bolo de camadas com tema de floresta, doces, troféus dourados, lanternas e uma pequena fogueira de brinquedo no chão.'},
+ {id:'a05',img:'f9',n:1,aniv:1,needNome:1,needIdade:1,cena:'em uma festa de aniversário',t:'Cerejas vermelhas e azuis',s:'Painel azul-claro e balões vermelhos, bandana de cerejas.',
+  say:'o nome "{NOME}" e a idade "{IDADE}" no painel azul-claro',
+  d:'O animal sentado de lado, com um chapeuzinho de festa vermelho e uma bandana branca com estampa de cerejas, em uma festa de aniversário em uma varanda, sobre um tapete redondo de crochê branco. Ao fundo, um painel em arco azul-claro com um laço azul no topo e o nome {NOME} e a idade {IDADE} em letras cursivas vermelhas e azul-marinho, ao lado de um grande arco orgânico de balões vermelhos, azul-claros e transparentes. Mesas de cilindros brancos com bolo de cerejas, docinhos, caixinhas e arranjos de flores azuis e vermelhas.'},
+ {id:'a06',img:'f8',n:1,aniv:1,needNome:1,needIdade:1,cena:'em uma festa de aniversário',t:'Morango',s:'Parque com painel rosa, balões de morango e número luminoso.',
+  say:'a frase "O Morango que faltava no nosso bolo {NOME}" no painel rosa e o número "{NUM}" luminoso',
+  d:'O animal em pé ou sentado de frente ao lado das mesas, com {uma gravatinha vermelha com estampa de morangos|um vestidinho de estampa de morangos}, em uma festa de aniversário ao ar livre em um bosque de pinheiros, sobre um tapete redondo de juta. Um painel em arco rosa com um laço vermelho e a frase O Morango que faltava no nosso bolo {NOME}, um grande arco orgânico de balões vermelhos, rosa, verde e balões em forma de morango. Mesas de cilindros brancos com bolo, docinhos, caixinhas com laço vermelho e flores, e o número {NUM} luminoso em um caixote de madeira.'},
+ {id:'a07',img:'f7',n:1,aniv:1,needNome:1,needIdade:1,cena:'em uma festa de aniversário',t:'Bichinhos do bosque',s:'Círculo dourado, cervos e ursinhos, flores e bolo.',
+  say:'o nome "{NOME}" e a idade "{IDADE}" no círculo bege',
+  d:'O animal sentado de frente sobre uma pele branca felpuda, ao lado de um bolo de camadas com velas, em uma festa de aniversário em um estúdio de tons neutros. Ao fundo, um grande círculo bege com o nome {NOME} e a idade {IDADE} em letras douradas, ao lado de um arco de balões verde-sálvia, pêssego, amarelo e bege. Recortes de cervos, ursinhos e coelhos delicados em estilo aquarela, flores secas e um grande número {NUM} feito de rosas.'},
+ {id:'a08',img:'f5',n:1,aniv:1,needNome:1,needIdade:1,cena:'em uma festa de aniversário',t:'Jardim vintage',s:'Espelho com folhagem, balões creme e vermelhos, cesta de petiscos.',
+  say:'o texto "Aniversário {do|da} {NOME}" no painel e o número "{NUM}" na vela do bolo',
+  d:'O animal sentado de frente, com uma bandana floral, em uma festa de aniversário em uma sala clara. Ao fundo, um painel em arco branco com um espelho de moldura de folhagem e frutas vermelhas, e outro painel com o texto Aniversário {do|da} {NOME} em letras douradas, com um arco de balões creme, vermelhos e bege. Mesa com bolo e vela em forma do número {NUM}, doces, cesta de vime com petiscos, mesinha verde com presentes, flores azuis e vermelhas e frutas. Uma ilustração original e genérica de cachorrinho com laço rosa em um recorte.'},
+ {id:'a09',img:'f3',n:1,aniv:1,needNome:1,needIdade:1,cena:'em uma festa de aniversário',t:'Festa colorida do cãozinho',s:'Painéis brancos com ilustrações, balões coloridos e número luminoso.',
+  say:'o nome "{NOME}" e a idade "{IDADE}" no painel branco e o número "{NUM}" luminoso',
+  d:'O animal sentado de frente sobre um tapete redondo de juta, com um chapeuzinho de festa e uma bandana colorida, em uma festa de aniversário em uma sala clara. Ao fundo, painéis em arco brancos com ilustrações originais e genéricas de cachorrinhos, ossinhos e abelhas, com o nome {NOME} e a idade {IDADE} em letras marrons, e um arco orgânico de balões coloridos nas cores azul, vermelho, amarelo, laranja, verde e pêssego, com bandeirinhas. Mesa de madeira com bolo, doces, o número {NUM} luminoso, bolinhas e brinquedos de pet, um ursinho de pelúcia e um cesto de petiscos.'},
+ {id:'a10',img:'f6',n:1,aniv:1,needNome:1,needIdade:1,cena:'em uma festa de aniversário',t:'Sala boho com faixa',s:'Faixa de bandeirinhas, tapete de franjas, bolo de pet.',
+  say:'a faixa "FELIZ ANIVERSÁRIO" e, na segunda faixa, "{NOME_UP} {IDADE_UP}"',
+  d:'O animal sentado de frente sobre um tapete bege de franjas, ao lado de um bolo de pet com uma vela em um suporte, em uma sala acolhedora em tons de bege e terracota. Duas faixas de bandeirinhas de papel penduradas, uma com FELIZ ANIVERSÁRIO e outra com {NOME_UP} {IDADE_UP}, com luzinhas de fio e ramos de eucalipto. Arco de balões bege, terracota, rosa e verde-sálvia, caixas de presente embrulhadas em papel kraft com laço, ossinhos de petisco, plantas ao fundo.'},
+ {id:'a11',img:'f4',n:1,aniv:1,needIdade:1,cena:'em uma festa de aniversário ao ar livre',t:'Piquenique no jardim',s:'Balões dourados com número, bolo de pet sobre tronco.',fmt:'Formato vertical 3:4',
+  say:'a faixa "HAPPY BIRTHDAY" e o número "{NUM}" nos balões dourados e na vela do bolo',
+  d:'O animal sentado de frente, de língua de fora e feliz, sobre uma manta de crochê bege em um gramado ao pôr do sol, em um piquenique de aniversário. À frente dele, um bolo de pet sobre uma fatia de tronco de madeira, com uma vela em forma do número {NUM}. Atrás, um arco orgânico de balões verde-sálvia, pêssego e bege com balões metalizados dourados em forma do número {NUM}, e uma faixa de bandeirinhas de juta com HAPPY BIRTHDAY. Em volta, presentes embrulhados em papel kraft, chapéus de festa coloridos, ossinhos de pelúcia, petiscos em uma bandeja e folhas de eucalipto.'}
+];
+
+var state = {cat:'todos'};
+var MODE = 'natal';
+SCENES.forEach(function(sc,i){sc.id='o'+(i<9?'0':'')+(i+1); sc.n=1;});
+
+function gender(str){
+  var g = $('gen').value;
+  return str.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, function(_,a,b){return g==='M'?a:b;});
+}
+function marks(){ return $('marcas').value.trim(); }
+function idadeNum(){ var v=parseInt($('idade').value,10); return (isNaN(v)||v<0)?'':String(v); }
+function idade(){
+  var n=idadeNum(); if(n==='') return '';
+  var u=$('unid').value, k=parseInt(n,10);
+  return u==='meses' ? n+(k===1?' mês':' meses') : n+(k===1?' ano':' anos');
+}
+function idadeLinha(){ var a=idade(); return a ? '- O pet tem '+a+'. Mantenha a idade aparente da foto, sem rejuvenescer nem envelhecer o animal.' : ''; }
+
+function buildPrompt(sc){
+  var esp = $('esp').value, m = marks();
+  var lines = [
+   'Use a foto anexada como referência. Gere uma imagem realista do MESMO animal da foto, em uma cena nova.',
+   '',
+   'REGRAS DE FIDELIDADE (prioridade máxima)',
+   '- O animal é um '+esp+'. Preserve exatamente: raça, formato da cabeça e do focinho, olhos, orelhas, proporções do corpo, cor e padrão da pelagem.',
+   '- Mantenha todas as manchas e marcações nas mesmas posições da foto. Não adicione, não remova e não mude cores nem manchas.',
+   '- Não rejuvenesça nem embeleze o animal. Se tiver dúvida, copie a foto.'
+  ];
+  if(m) lines.push('- Marcações que precisam aparecer: '+m+'.');
+  if(idade()) lines.push(idadeLinha());
+  lines.push(
+   '- Sem pessoas, mãos ou rostos humanos. Sem textos, letras, números, logotipos ou marcas d\'água.',
+   '- Formato vertical 4:5, foto realista, boa nitidez.',
+   '',
+   'CENÁRIO',
+   gender(sc.d),
+   '',
+   'Antes de entregar, compare o animal gerado com a foto. Se alguma marcação divergir, refaça.'
+  );
+  return lines.join('\n');
+}
+function buildFix(f){
+  var m = marks() || '[descreva aqui a marcação que faltou]';
+  return f.p.replace('{M}', m).replace('{E}', $('esp').value);
+}
+
+function copyText(text, btn, pre, det){
+  var label = btn.getAttribute('data-label');
+  function ok(){
+    btn.textContent='Copiado'; btn.classList.add('done');
+    setTimeout(function(){btn.textContent=label; btn.classList.remove('done');},1800);
+  }
+  function manual(){
+    if(det){det.open=true;}
+    if(pre){
+      var r=document.createRange(); r.selectNodeContents(pre);
+      var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+    btn.textContent='Selecione e copie';
+    setTimeout(function(){btn.textContent=label;},3000);
+  }
+  function legacy(){
+    try{
+      var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      var done=document.execCommand('copy'); document.body.removeChild(ta);
+      done?ok():manual();
+    }catch(e){manual();}
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(ok).catch(legacy);
+  } else { legacy(); }
+}
+
+function renderTabs(){
+  var box=$('tabs'); box.innerHTML='';
+  var keys=['todos'].concat(Object.keys(CATS));
+  keys.forEach(function(k){
+    var count = k==='todos'?SCENES.length:SCENES.filter(function(s){return s.cat===k;}).length;
+    var b=document.createElement('button');
+    b.className='tab'; b.type='button';
+    b.setAttribute('aria-pressed', state.cat===k?'true':'false');
+    b.textContent=(k==='todos'?'Todos':CATS[k].n)+' ('+count+')';
+    b.onclick=function(){state.cat=k; renderTabs(); renderGrid();};
+    box.appendChild(b);
+  });
+}
+
+function renderGrid(){
+  var notes = {
+    natal:'Cenários de Natal com exemplos reais. Quando o cenário tem mais de um pet, envie uma foto de cada animal no chat. Nos cenários com Papai Noel ou com texto na imagem, confira o resultado: a IA pode errar uma letra.',
+    premium:'Cenários Premium com o nome do pet em uma placa. Digite o nome no quadro "Seu pet" antes de copiar o prompt, e confira se o nome saiu escrito certo.',
+    aniv:'Festas de aniversário com o nome e a idade do pet. Preencha nome e idade no quadro "Seu pet" antes de copiar. Quando o cenário tem texto, confira se o nome e a idade saíram escritos certo.',
+    outros:''
+  };
+  $('tabs').hidden = MODE!=='outros';
+  $('note').textContent = notes[MODE];
+  $('m-natal').setAttribute('aria-pressed', MODE==='natal'?'true':'false');
+  $('m-prem').setAttribute('aria-pressed', MODE==='premium'?'true':'false');
+  $('m-aniv').setAttribute('aria-pressed', MODE==='aniv'?'true':'false');
+  $('m-out').setAttribute('aria-pressed', MODE==='outros'?'true':'false');
+  if(MODE==='natal'){renderNatal(NATAL);}
+  else if(MODE==='premium'){renderNatal(PREMIUM);}
+  else if(MODE==='aniv'){renderNatal(ANIV);}
+  else {renderClassic();}
+}
+
+function fillAniv(t){
+  var nome=$('nome').value.trim()||'[NOME DO PET]', ida=idade()||'[IDADE DO PET]', num=idadeNum()||'[NÚMERO]';
+  return gender(t).replace(/\{NOME_UP\}/g,nome.toUpperCase()).replace(/\{IDADE_UP\}/g,ida.toUpperCase())
+    .replace(/\{NOME\}/g,nome).replace(/\{IDADE\}/g,ida).replace(/\{NUM\}/g,num);
+}
+function buildNatal(sc){
+  var esp=$('esp').value, m=marks(), nome=$('nome').value.trim(), multi=sc.n>1, L=[];
+  L.push(multi
+    ? 'Use as fotos anexadas como referência (um animal por foto). Gere uma imagem realista com TODOS os animais das fotos, cada um idêntico ao da sua foto, '+(sc.cena||'em uma cena de Natal')+'.'
+    : 'Use a foto anexada como referência. Gere uma imagem realista do MESMO animal da foto, '+(sc.cena||'em uma cena de Natal')+'.');
+  L.push('','REGRAS DE FIDELIDADE (prioridade máxima)');
+  L.push(multi
+    ? '- Preserve em cada animal exatamente: espécie e raça, formato da cabeça e do focinho, olhos, orelhas, proporções do corpo, cor e padrão da pelagem. Não misture traços de um animal no outro.'
+    : '- O animal é um '+esp+'. Preserve exatamente: raça, formato da cabeça e do focinho, olhos, orelhas, proporções do corpo, cor e padrão da pelagem.');
+  L.push('- Mantenha todas as manchas e marcações nas mesmas posições da foto. Não adicione, não remova e não mude cores nem manchas.');
+  L.push('- Não rejuvenesça nem embeleze o animal. Se tiver dúvida, copie a foto.');
+  if(m) L.push('- Marcações que precisam aparecer: '+m+'.');
+  if(idade()) L.push(idadeLinha());
+  var NM = nome ? nome.toUpperCase() : '[NOME DO PET]';
+  L.push(sc.santa
+    ? '- A única pessoa permitida é um Papai Noel tradicional, de rosto sereno. Nenhuma outra pessoa, mão ou rosto humano.'
+    : (sc.crowd
+      ? '- Apenas pessoas pequenas, distantes e desfocadas ao fundo, sem rostos nítidos. Nenhuma pessoa perto do animal.'
+      : '- Sem pessoas, mãos ou rostos humanos.'));
+  var tx=[]; if(sc.txt) tx.push('"'+sc.txt+'"'); if(sc.nome && nome) tx.push('o nome "'+nome+'" na tigela'); if(sc.placa) tx.push('o nome "'+NM+'" na placa');
+  if(sc.say) tx.push(fillAniv(sc.say));
+  L.push(tx.length
+    ? '- Os únicos textos permitidos são: '+tx.join(' e ')+', escritos exatamente assim, sem erro de grafia. Nenhum outro texto, número, logotipo ou marca d\'água.'
+    : '- Sem textos, letras, números, logotipos ou marcas d\'água.');
+  if(sc.aniv) L.push('- Sem personagens de desenho, marcas ou logotipos conhecidos. Ilustrações nos painéis devem ser originais e genéricas.');
+  L.push('- '+(sc.fmt||'Formato quadrado 1:1')+', foto realista, boa nitidez.','','CENÁRIO');
+  var tig = nome ? 'uma tigela vermelha com o nome "'+nome+'" em dourado e petiscos para pets' : 'uma tigela vermelha com petiscos para pets, sem texto';
+  L.push(sc.aniv ? fillAniv(sc.d) : sc.d.replace('{TIGELA}',tig).replace('{NOME}','"'+NM+'"'),'');
+  L.push('Antes de entregar, compare '+(multi?'cada animal gerado com a sua foto':'o animal gerado com a foto')+'. Se alguma marcação divergir, refaça.');
+  return L.join('\n');
+}
+
+function setShot(shot,sc){
+  var old=shot.querySelectorAll('img,.empty'); for(var k=0;k<old.length;k++){shot.removeChild(old[k]);}
+  var src=(sc.img&&NATAL_IMG[sc.img])||'';
+  if(src){
+    var im=document.createElement('img'); im.loading='lazy'; im.decoding='async'; im.src=src; im.alt='Exemplo do cenário '+sc.t; shot.insertBefore(im,shot.firstChild);
+  } else {
+    var e=document.createElement('div'); e.className='empty'; e.textContent='Sem imagem de exemplo.'; shot.insertBefore(e,shot.firstChild);
+  }
+}
+function renderNatal(list,builder,title,numf){
+  builder=builder||buildNatal; title=title||function(sc){return sc.t;}; numf=numf||function(sc,i){return i+1;};
+  var g=$('grid'); g.innerHTML='';
+  list.forEach(function(sc,i){
+    var prompt=builder(sc);
+    var card=document.createElement('article'); card.className='card';
+
+    var shot=document.createElement('div'); shot.className='shot';
+    setShot(shot,sc);
+    var num=document.createElement('span'); num.className='badge num'; num.textContent=(numf(sc,i)<10?'0':'')+numf(sc,i);
+    shot.appendChild(num);
+    if(sc.n>1){var b=document.createElement('span'); b.className='badge'; b.textContent=sc.n===2?'2 pets':'Turma'; shot.appendChild(b);}
+    card.appendChild(shot);
+
+    var body=document.createElement('div'); body.className='body';
+    var h=document.createElement('h3'); h.textContent=title(sc);
+    var p=document.createElement('p'); p.textContent=sc.s;
+    var act=document.createElement('div'); act.className='actions';
+    var btn=document.createElement('button'); btn.type='button'; btn.className='btn';
+    btn.setAttribute('data-label','Copiar prompt'); btn.textContent='Copiar prompt';
+    var msg=document.createElement('p'); msg.className='msg'; msg.setAttribute('aria-live','polite');
+    act.appendChild(btn);
+    body.appendChild(h); body.appendChild(p); body.appendChild(act); body.appendChild(msg);
+    card.appendChild(body);
+
+    var det=document.createElement('details');
+    var sum=document.createElement('summary'); sum.textContent='Ver prompt';
+    var pre=document.createElement('pre'); pre.textContent=prompt;
+    det.appendChild(sum); det.appendChild(pre); card.appendChild(det);
+
+    btn.onclick=function(){
+      var falta=[];
+      if((sc.placa||sc.needNome) && !$('nome').value.trim()) falta.push('o nome');
+      if(sc.needIdade && idadeNum()==='') falta.push('a idade');
+      if(falta.length){
+        msg.textContent='Preencha '+falta.join(' e ')+' do pet no quadro "Seu pet" para copiar este prompt.';
+        $(falta[0]==='o nome'?'nome':'idade').focus(); return;
+      }
+      msg.textContent='';
+      copyText(prompt,btn,pre,det);
+    };
+    g.appendChild(card);
+  });
+}
+
+function renderClassic(){
+  var list=SCENES.filter(function(sc){return state.cat==='todos'||sc.cat===state.cat;});
+  renderNatal(list, buildPrompt, function(sc){return gender(sc.t);}, function(sc){return SCENES.indexOf(sc)+1;});
+}
+
+function renderFix(){
+  var box=$('fix'); box.innerHTML='';
+  FIXES.forEach(function(f){
+    var text=buildFix(f);
+    var card=document.createElement('article'); card.className='card';
+    var body=document.createElement('div'); body.className='body';
+    var h=document.createElement('h3'); h.textContent=f.t;
+    var p=document.createElement('p'); p.textContent=f.s;
+    var act=document.createElement('div'); act.className='actions';
+    var btn=document.createElement('button'); btn.type='button'; btn.className='btn ghost';
+    btn.setAttribute('data-label','Copiar ajuste'); btn.textContent='Copiar ajuste';
+    act.appendChild(btn); body.appendChild(h); body.appendChild(p); body.appendChild(act); card.appendChild(body);
+    var det=document.createElement('details');
+    var sum=document.createElement('summary'); sum.textContent='Ver texto';
+    var pre=document.createElement('pre'); pre.textContent=text;
+    det.appendChild(sum); det.appendChild(pre); card.appendChild(det);
+    btn.onclick=function(){copyText(text,btn,pre,det);};
+    box.appendChild(card);
+  });
+}
+
+function save(){
+  try{localStorage.setItem('petcen',JSON.stringify({e:$('esp').value,g:$('gen').value,m:$('marcas').value,n:$('nome').value,i:$('idade').value,u:$('unid').value}));}catch(e){}
+}
+function load(){
+  try{
+    var d=JSON.parse(localStorage.getItem('petcen')||'null');
+    if(d){$('esp').value=d.e||'cachorro'; $('gen').value=d.g||'M'; $('marcas').value=d.m||''; $('nome').value=d.n||''; $('idade').value=d.i||''; $('unid').value=d.u||'anos';}
+  }catch(e){}
+}
+function refresh(){save(); renderGrid(); renderFix();}
+['esp','gen','unid'].forEach(function(id){$(id).addEventListener('change',refresh);});
+$('marcas').addEventListener('input',refresh);
+$('nome').addEventListener('input',refresh);
+$('idade').addEventListener('input',refresh);
+$('m-natal').onclick=function(){MODE='natal'; renderGrid();};
+$('m-prem').onclick=function(){MODE='premium'; renderGrid();};
+$('m-aniv').onclick=function(){MODE='aniv'; renderGrid();};
+$('m-out').onclick=function(){MODE='outros'; renderGrid();};
+
+load(); renderTabs(); renderGrid(); renderFix();
+</script>
+</body>
+</html>
